@@ -2,11 +2,11 @@
 
 **Author:** Moses Mana Gana  
 **Environment:** Google Colab  
-**Open In Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/your-username/your-repo/blob/main/notebook.ipynb)
+**Open In Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gmanthenoxus/Data_Driven_Capacity_Planning_for_UK_Data_Centres/blob/main/Data_Driven_Capacity_Planning_for_UK_Data_Centres.ipynb)
 
 ## Project Overview
 
-This project implements a **data‑driven approach to capacity planning** for data centres, with a focus on UK infrastructure. It compares four time‑series forecasting models—**ARIMA**, **Random Forest (RF)**, **XGBoost (XGB)**, and **LSTM**—on real‑world cloud workload traces and synthetic UK data. The goal is to accurately predict resource usage (CPU, memory, disk, network) to enable efficient capacity provisioning.
+This project implements a **data‑driven approach to capacity planning** for data centres, with a focus on UK infrastructure. It compares four time‑series forecasting models (**ARIMA**, **Random Forest (RF)**, **XGBoost (XGB)** and **LSTM**) on real‑world cloud workload traces and synthetic UK data. The goal is to accurately predict resource usage (CPU, memory, disk, network) to enable efficient capacity provisioning.
 
 ## Datasets
 
@@ -56,9 +56,11 @@ This project implements a **data‑driven approach to capacity planning** for da
 | Azure          | 0.2124  | 0.0352 | 0.0380 | 0.0441   |
 | Synthetic UK   | 0.1301  | 0.0737 | 0.0726 | 0.0811   |
 
-- **LSTM** achieves the lowest MAE on 5 out of 7 datasets (especially Alibaba CPU, Net, Google, Azure).
-- **Random Forest** is competitive on memory, disk, and Azure CPU.
-- **ARIMA** consistently underperforms, confirming the need for non‑linear models.
+- **No single model wins everywhere.** The best model depends on the metric being forecast.
+- **Random Forest** has the lowest MAE on 4 of 7 datasets: Alibaba Memory, Alibaba Disk, Google and Azure.
+- **LSTM** has the lowest MAE on 2 of 7: Alibaba CPU and Alibaba Net, where its margin is largest (0.0066 vs 0.0322 for the next best on network I/O).
+- **XGBoost** has the lowest MAE on Synthetic UK, narrowly ahead of Random Forest (0.0726 vs 0.0737).
+- **ARIMA** has the highest MAE on 6 of 7 datasets. The exception is Alibaba Net, where it beats both tree models.
 
 ### Visualisations
 
@@ -92,9 +94,10 @@ The notebook installs:
 
 ## Key Findings
 
-- **LSTM** excels at capturing complex, non‑linear patterns in cloud workloads, especially network I/O (MAE 0.0066 on Alibaba Net).
-- **Tree‑based models** are strong baselines and require less tuning.
-- **Synthetic UK CPU** shows moderate correlation with real UKPN power demand, suggesting it can be used for preliminary capacity planning when real data is scarce.
+- **Random Forest** is most often the best model here, with the lowest error on 4 of 7 datasets.
+- **LSTM** is far ahead on network I/O, the spikiest series (MAE 0.0066 on Alibaba Net, against 0.0322 for ARIMA and about 0.10 for the tree models).
+- **Tree‑based models** are strong baselines and need less tuning than LSTM.
+- **Synthetic UK CPU** is compared against real UKPN power demand as a pattern check. The notebook prints the correlation when that cell runs; the saved notebook does not include that output, so re‑run the cell to see the value.
 - The **interactive dashboard** allows stakeholders to explore forecasts for any metric and model without rerunning the entire pipeline.
 
 ## Future Work
@@ -110,4 +113,4 @@ This project is open‑source under the MIT License.
 
 ## Contact
 
-**Moses Mana Gana** – [GitHub Profile](https://github.com/your-username)
+**Moses Mana Gana** – [GitHub Profile](https://github.com/gmanthenoxus)
